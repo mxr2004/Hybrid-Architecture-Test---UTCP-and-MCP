@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Praxisprojekt · Admin / Debug</title>
+  <style>
+    :root{font-family:system-ui,sans-serif;color:#e6edf6;background:#101722} body{max-width:1000px;margin:0 auto;padding:2rem} h1{margin-bottom:.3rem} p{color:#aab9cb} .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1rem} section{background:#192534;border:1px solid #34455b;border-radius:12px;padding:1.2rem} label{display:block;margin:.9rem 0 .35rem} select,button{font:inherit;border-radius:6px;padding:.6rem;color:inherit;background:#26374b;border:1px solid #546a81} select{width:100%} button{cursor:pointer;background:#2563a8;margin-top:1rem} button:disabled{opacity:.5;cursor:wait} pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#0d1621;border-radius:6px;padding:1rem;min-height:3rem} .note{font-size:.9rem} input{margin-right:.4rem} .status{font-weight:bold} a{color:#9acbff}
+    .setup-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 1rem} .setup-grid input{box-sizing:border-box;width:100%;margin:0;font:inherit;border-radius:6px;padding:.6rem;color:inherit;background:#26374b;border:1px solid #546a81} .setup-actions{display:flex;flex-wrap:wrap;gap:.5rem} .setup-actions button{margin-top:.5rem} .warning{color:#ffd48a} textarea{font:inherit} @media(max-width:600px){body{padding:1rem} section{padding:1rem}}
+  </style>
+</head>
+<body>
+  <h1>Admin / Debug</h1>
+  <p>Lokaler Demonstrator für MCP, UTCP und Hybrid – keine produktive Administration.</p>
+  <div class="grid">
+    <section>
+      <h2>Demo: Szenario ausführen</h2>
+      <label for="variant">Variante</label>
+      <select id="variant"><option value="hybrid">Hybrid</option><option value="mcp">MCP-only</option><option value="utcp">UTCP-only</option></select>
+      <label for="scenario">Szenario</label>
+      <select id="scenario"><option value="read">Datensatz lesen</option><option value="controlled">Freigabe</option><option value="mixed">Lesen → Freigeben → Lesen</option><option value="invalid">Ungültige Parameter</option><option value="auth">Authentifizierungsfehler</option><option value="timeout">Timeout</option></select>
+      <label><input type="checkbox" id="approve">Zustandsänderung ausdrücklich freigeben</label>
+      <p class="note">Ohne Häkchen lehnt der Orchestrator die Freigabe ab. Fehler-Szenarien sind absichtlich nicht erfolgreich.</p>
+      <button id="run">Ausführen</button>
+    </section>
+    <section>
+      <h2>API &amp; Datensatz</h2>
+      <div class="status" id="status">Prüfe …</div>
+      <pre id="state">—</pre>
+      <button id="refresh">Status aktualisieren</button>
+      <p class="note">Der Zustand liegt nur im Speicher und wird beim Neustart zurückgesetzt.</p>
+    </section>
+  </div>
+  <section style="margin-top:1rem">
+    <h2>Debug-Ergebnis</h2>
+    <p class="note">Normalisierte Tool-Ergebnisse inklusive Protokollpfad, Status und Fehlerkategorie.</p>
+    <pre id="output">Noch kein Szenario ausgeführt.</pre>
+  </section>
+  <section style="margin-top:1rem">
+    <h2>GitHub LIVE – echte externe Aktionen</h2>
+    <p class="note">Getrennt von der Demo: Lesezugriffe erfolgen real. Erhobene GitHub-Daten und die Aufgabe werden an den angegebenen AI Hub übertragen; keine vertraulichen Daten eingeben. Ein Issue wird nur nach gesonderter Zustimmung erstellt.</p>
+    <h3>Lokales Live-Setup</h3>
+    <p class="note">Der lokale Starter und ein bereits angelegtes Testrepository sind weiterhin nötig. Erstelle den GitHub-Token und den AI-Hub-Schlüssel bei den jeweiligen Anbietern und trage sie hier ein. UI-eingegebene Schlüssel bleiben nur im Arbeitsspeicher und müssen nach einem Neustart erneut eingegeben werden; aus der Startumgebung übernommene Schlüssel werden als vorhanden angezeigt, nicht ausgegeben. Der GitHub-Token braucht die für die gewünschten Aktionen passenden Rechte (insbesondere zum Erstellen von Issues).</p>
+    <p class="note warning">Eine Setup-Änderung oder das Löschen verwirft die aktuelle Browser-Sitzung einschließlich eines ausstehenden Vorschlags. Bei unklarem Ausgang einer Schreibaktion (z. B. Timeout oder Verbindungsverlust) vor einem Neustart oder einer erneuten Freigabe zuerst GitHub prüfen.</p>
+    <pre id="live-config" aria-live="polite">Konfiguration wird geprüft …</pre>
+    <form id="live-setup" autocomplete="off">
+      <div class="setup-grid">
+        <div><label for="setup-repository">Bestehendes GitHub-Testrepository (owner/repository)</label><input id="setup-repository" type="text" autocomplete="off" spellcheck="false"></div>
+        <div><label for="setup-github-token">GitHub-Token</label><input id="setup-github-token" type="password" autocomplete="off"></div>
+        <div><label for="setup-aihub-key">AI-Hub API-Key</label><input id="setup-aihub-key" type="password" autocomplete="off"></div>
+        <div><label for="setup-aihub-url">AI-Hub Basis-URL</label><input id="setup-aihub-url" type="url" autocomplete="off" spellcheck="false"></div>
+        <div><label for="setup-aihub-model">AI-Hub Modell</label><input id="setup-aihub-model" type="text" autocomplete="off" spellcheck="false"></div>
+      </div>
+      <p class="note">Leere Passwortfelder behalten vorhandene Schlüssel beim Speichern bei. Die Passwortfelder werden beim Speichern sofort geleert. Der AI-Hub-Schlüssel wird an die eingestellte HTTPS-Basis-URL übermittelt; verwende nur einen vertrauenswürdigen Endpunkt.</p>
+      <div class="setup-actions">
+        <button id="setup-save" type="submit">Setup speichern</button>
+        <button id="setup-clear" type="button">Live-Setup und Schlüssel löschen</button>
+        <button id="setup-check" type="button">Verbindungen lesend prüfen</button>
+        <button id="setup-refresh" type="button">Setup-Status aktualisieren</button>
+      </div>
+    </form>
+    <p class="note">Die Verbindungsprüfung erfolgt nur auf ausdrücklichen Klick: echte, ausschließlich lesende GitHub- und AI-Hub-Anfragen; dabei kann API-Nutzung anfallen.</p>
+    <pre id="setup-output" aria-live="polite">Noch keine Setup-Aktion.</pre>
+    <label for="live-variant">Variante</label>
+    <select id="live-variant"><option value="hybrid">Hybrid</option><option value="mcp">MCP-only</option><option value="utcp">UTCP-only</option></select>
+    <label for="live-prompt">Aufgabe</label>
+    <p class="note">Beschreibe, was der Agent tun soll. Schlüssel gehören ausschließlich ins Setup, nicht in die Aufgabe.</p>
+    <textarea id="live-prompt" rows="4" maxlength="8000" style="width:100%;box-sizing:border-box">Lies die Metadaten des konfigurierten GitHub-Testrepositorys und fasse sie kurz zusammen.</textarea>
+    <button id="live-start">Live-Agent starten</button>
+    <button id="live-next" disabled>Agent fortsetzen</button>
+    <div id="proposal" hidden>
+      <h3>Issue-Vorschlag – vor Zustimmung prüfen</h3>
+      <label>Exaktes Repository</label><pre id="proposal-repo"></pre>
+      <label>Exakter Titel</label><pre id="proposal-title"></pre>
+      <label>Exakter Inhalt</label><pre id="proposal-body"></pre>
+      <button id="live-approve">Diesem Issue ausdrücklich zustimmen</button>
+      <p class="note">Einmalige Freigabe nur für diesen Vorschlag. Bei Timeout oder Verbindungsverlust zuerst GitHub prüfen; nicht erneut zustimmen.</p>
+    </div>
+    <pre id="live-output">Noch keine Live-Aktion.</pre>
+  </section>
+  <section style="margin-top:1rem">
+    <h2>GitHub LIVE Benchmark (nur lesend)</h2>
+    <p class="note">Reale GitHub-Anfragen verursachen Netzwerkverkehr, können Kosten erzeugen und Rate Limits verbrauchen; höchstens 20 Wiederholungen pro Variante. Kein LLM-Aufruf, keine Schreiboperation.</p>
+    <label for="repetitions">Wiederholungen pro Variante (1–20)</label>
+    <input type="number" id="repetitions" min="1" max="20" value="3">
+    <button id="benchmark">Benchmark starten</button>
+    <pre id="benchmark-output">Noch kein Benchmark.</pre>
+    <h3>Optionale KI-Erklärung</h3>
+    <p class="note">Nur auf Anforderung werden ausgewählte Messdaten und die Methodik an den konfigurierten KI-Anbieter gesendet. Dabei können Kosten entstehen. KI-Aussagen können Fehler enthalten und müssen anhand der Rohdaten geprüft werden.</p>
+    <button id="benchmark-explain" disabled>KI-Erklärung anfordern</button>
+    <pre id="benchmark-explanation">Noch keine Erklärung angefordert.</pre>
+  </section>
+  <script>
+    const token = '__CSRF_TOKEN__';
+    const el = id => document.getElementById(id);
+    async function refresh() {
+      try {
+        const response = await fetch('/api/state', {cache:'no-store'});
+        const data = await response.json();
+        el('status').textContent = response.ok ? 'API online' : 'API nicht erreichbar';
+        el('state').textContent = JSON.stringify(data.data ?? data, null, 2);
+      } catch { el('status').textContent = 'UI / API nicht erreichbar'; }
+    }
+    el('refresh').addEventListener('click', refresh);
+    el('run').addEventListener('click', async () => {
+      el('run').disabled = true;
+      el('output').textContent = 'Wird ausgeführt …';
+      try {
+        const response = await fetch('/api/run', {method:'POST', headers:{'Content-Type':'application/json','X-Demo-Token':token}, body:JSON.stringify({variant:el('variant').value, scenario:el('scenario').value, approve:el('approve').checked})});
+        const data = await response.json();
+        el('output').textContent = JSON.stringify(data, null, 2);
+      } catch { el('output').textContent = 'Verbindung zur UI fehlgeschlagen. Zustand vor einem erneuten Versuch prüfen.'; }
+      finally { el('run').disabled = false; await refresh(); }
+    });
+    let liveSession = null;
+    let liveBusy = false;
+    let setupDirty = false;
+    let benchmarkId = null;
+    let statusRequestVersion = 0;
+    function invalidateBenchmark() {
+      benchmarkId = null;
+      el('benchmark-explain').disabled = true;
+      el('benchmark-explanation').textContent = 'Noch keine Erklärung angefordert.';
+    }
+    const setupFields = ['setup-repository', 'setup-github-token', 'setup-aihub-key', 'setup-aihub-url', 'setup-aihub-model'];
+    function setLiveBusy(busy) {
+      liveBusy = busy;
+      el('live-start').disabled = busy;
+      el('benchmark').disabled = busy;
+      el('benchmark-explain').disabled = busy || !benchmarkId || setupDirty;
+      el('live-next').disabled = busy || !liveSession || !el('proposal').hidden;
+      el('live-approve').disabled = busy;
+      for (const id of [...setupFields, 'setup-save', 'setup-clear', 'setup-check', 'setup-refresh']) el(id).disabled = busy;
+    }
+    async function liveRequest(path, data, output) {
+      setLiveBusy(true);
+      el(output).textContent = 'Wird ausgeführt …';
+      try {
+        const response = await fetch(path, {method:'POST', headers:{'Content-Type':'application/json','X-Demo-Token':token}, body:JSON.stringify(data)});
+        const result = await response.json();
+        el(output).textContent = JSON.stringify(result, null, 2);
+        return response.ok ? result : null;
+      } catch {
+        el(output).textContent = 'Verbindung fehlgeschlagen. Vor erneutem Versuch GitHub auf mögliche Änderungen prüfen.';
+        return null;
+      } finally { setLiveBusy(false); }
+    }
+    function showLive(result) {
+      liveSession = result && result.session_id || null;
+      const p = result && result.pending;
+      el('proposal').hidden = !p;
+      el('proposal-repo').textContent = p ? p.repository : '';
+      el('proposal-title').textContent = p ? p.title : '';
+      el('proposal-body').textContent = p ? p.body : '';
+      setLiveBusy(false);
+    }
+    el('live-start').addEventListener('click', async () => {
+      if (liveBusy) return;
+      if (setupDirty) { el('setup-output').textContent = 'Bitte die geänderten Einstellungen zuerst speichern.'; return; }
+      const prompt = el('live-prompt').value.trim();
+      if (!prompt) {
+        el('live-output').textContent = 'Bitte gib im Feld „Aufgabe“ eine Anfrage ein, z. B.: Lies die Metadaten des Testrepositorys.';
+        el('live-prompt').focus();
+        return;
+      }
+      showLive(null);
+      showLive(await liveRequest('/api/live/start', {variant:el('live-variant').value, prompt:prompt}, 'live-output'));
+    });
+    el('live-next').addEventListener('click', async () => {
+      if (liveBusy || !liveSession) return;
+      const id = liveSession;
+      showLive(null);
+      showLive(await liveRequest('/api/live/continue', {session_id:id}, 'live-output'));
+    });
+    el('live-approve').addEventListener('click', async () => {
+      if (liveBusy || !liveSession) return;
+      const id = liveSession;
+      showLive(null); // Consume in the browser before any network operation.
+      showLive(await liveRequest('/api/live/approve', {session_id:id}, 'live-output'));
+    });
+    el('benchmark').addEventListener('click', async () => {
+      if (liveBusy) return;
+      if (setupDirty) { el('setup-output').textContent = 'Bitte die geänderten Einstellungen zuerst speichern.'; return; }
+      invalidateBenchmark();
+      const result = await liveRequest('/api/live/benchmark', {repetitions:Number(el('repetitions').value)}, 'benchmark-output');
+      benchmarkId = result && typeof result.report_id === 'string' ? result.report_id : null;
+      setLiveBusy(false);
+    });
+    el('benchmark-explain').addEventListener('click', async () => {
+      if (liveBusy || setupDirty || !benchmarkId) return;
+      const result = await liveRequest('/api/live/benchmark/explain', {report_id:benchmarkId}, 'benchmark-explanation');
+      if (result && typeof result.explanation === 'string') el('benchmark-explanation').textContent = result.explanation;
+    });
+    function invalidateLiveSession() {
+      if (liveSession || !el('proposal').hidden) {
+        showLive(null);
+        el('live-output').textContent = 'Die Live-Sitzung und ein möglicher Vorschlag wurden im Browser verworfen. Bei unklarem Schreibausgang vor Neustart oder erneuter Freigabe GitHub prüfen.';
+      }
+    }
+    for (const id of setupFields) el(id).addEventListener('input', () => {
+      setupDirty = true;
+      invalidateBenchmark();
+      invalidateLiveSession();
+    });
+    async function refreshLiveStatus() {
+      const version = ++statusRequestVersion;
+      try {
+        const response = await fetch('/api/live/status', {cache:'no-store'});
+        if (!response.ok) throw new Error('status');
+        const data = await response.json();
+        if (version !== statusRequestVersion) return;
+        const settings = data.settings || {};
+        el('live-config').textContent = 'GitHub-Token: ' + (data.GITHUB_TOKEN_vorhanden ? 'vorhanden' : 'nicht vorhanden') +
+          '\nAI-Hub API-Key: ' + (data.AIHUB_API_KEY_vorhanden ? 'vorhanden' : 'nicht vorhanden');
+        // Never overwrite an in-progress edit when a status request completes.
+        if (!setupDirty) {
+          el('setup-repository').value = typeof settings.repository === 'string' ? settings.repository : '';
+          el('setup-aihub-url').value = typeof settings.aihub_base_url === 'string' ? settings.aihub_base_url : '';
+          el('setup-aihub-model').value = typeof settings.aihub_model === 'string' ? settings.aihub_model : '';
+        }
+      } catch { if (version === statusRequestVersion) el('live-config').textContent = 'Konfigurationsstatus nicht verfügbar.'; }
+    }
+    // Never display credential-bearing response fields, even if a server returns them.
+    function safeCheckResult(value) {
+      if (Array.isArray(value)) return value.map(safeCheckResult);
+      if (value && typeof value === 'object') {
+        const result = {};
+        for (const [key, item] of Object.entries(value)) {
+          if (/token|api.?key|secret|password|authorization/i.test(key) && typeof item !== 'boolean') result[key] = '[ausgeblendet]';
+          else result[key] = safeCheckResult(item);
+        }
+        return result;
+      }
+      // Only show standard status words, not arbitrary server messages that might contain secrets.
+      if (typeof value === 'string' && !/^(ok|success|successful|error|failed|failure|unavailable|connected|disconnected|true|false|pass|passed|fail|skipped|authentication|not_found|rate_limited|unavailable_or_invalid_configuration|unexpected_repository|invalid_response|timeout|provider_error|tool_error|invalid_parameters|not_authorized)$/i.test(value)) return '[Details ausgeblendet]';
+      return value;
+    }
+    async function setupRequest(path, data, showResult) {
+      setLiveBusy(true);
+      el('setup-output').textContent = 'Wird ausgeführt …';
+      try {
+        const response = await fetch(path, {method:'POST', headers:{'Content-Type':'application/json','X-Demo-Token':token}, body:JSON.stringify(data), cache:'no-store'});
+        if (!response.ok) {
+          el('setup-output').textContent = response.status === 400
+            ? 'Ungültige Eingaben. Bitte Repository im Format owner/repository, HTTPS-Basis-URL und Schlüssel ohne Leerzeichen prüfen.'
+            : response.status === 409
+              ? 'Eine andere Live-Aktion läuft noch. Bitte warten und erneut versuchen.'
+              : 'Setup-Aktion fehlgeschlagen (HTTP ' + response.status + '). Status aktualisieren und Eingaben prüfen.';
+          return false;
+        }
+        if (showResult) {
+          const result = await response.json();
+          el('setup-output').textContent = JSON.stringify(safeCheckResult(result), null, 2);
+        } else {
+          el('setup-output').textContent = 'Setup-Aktion erfolgreich.';
+        }
+        return true;
+      } catch {
+        el('setup-output').textContent = 'Verbindung fehlgeschlagen. Der Ausgang ist unklar; Setup-Status aktualisieren.';
+        return false;
+      } finally { setLiveBusy(false); }
+    }
+    el('live-setup').addEventListener('submit', async event => {
+      event.preventDefault();
+      if (liveBusy) return;
+      invalidateBenchmark();
+      invalidateLiveSession();
+      ++statusRequestVersion;
+      const data = {repository:el('setup-repository').value, github_token:el('setup-github-token').value, aihub_api_key:el('setup-aihub-key').value, aihub_base_url:el('setup-aihub-url').value, aihub_model:el('setup-aihub-model').value};
+      el('setup-github-token').value = '';
+      el('setup-aihub-key').value = '';
+      const ok = await setupRequest('/api/live/config', data, false);
+      data.github_token = '';
+      data.aihub_api_key = '';
+      if (ok) setupDirty = false;
+      await refreshLiveStatus();
+    });
+    el('setup-clear').addEventListener('click', async () => {
+      if (liveBusy || !confirm('Alle Live-Einstellungen und Schlüssel im laufenden Prozess löschen? Die aktuelle Live-Sitzung wird verworfen.')) return;
+      invalidateBenchmark();
+      invalidateLiveSession();
+      ++statusRequestVersion;
+      el('setup-github-token').value = '';
+      el('setup-aihub-key').value = '';
+      const ok = await setupRequest('/api/live/config/clear', {}, false);
+      if (ok) {
+        setupDirty = false;
+        for (const id of ['setup-repository', 'setup-aihub-url', 'setup-aihub-model']) el(id).value = '';
+      }
+      await refreshLiveStatus();
+    });
+    el('setup-check').addEventListener('click', async () => {
+      if (liveBusy) return;
+      if (setupDirty) { el('setup-output').textContent = 'Bitte die geänderten Einstellungen zuerst speichern.'; return; }
+      await setupRequest('/api/live/check', {}, true);
+    });
+    el('setup-refresh').addEventListener('click', () => {
+      if (!liveBusy) refreshLiveStatus();
+    });
+    refreshLiveStatus();
+    refresh();
+  </script>
+</body>
+</html>

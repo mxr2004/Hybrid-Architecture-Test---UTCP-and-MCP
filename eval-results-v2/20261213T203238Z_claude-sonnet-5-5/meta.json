@@ -1,0 +1,32 @@
+{
+  "evaluate_version": 2,
+  "timestamp_utc": "2026-12-13T20:53:11.626287+00:00",
+  "config": {
+    "host": "aihub.example.invalid",
+    "model": "claude-sonnet-5-5*",
+    "temperature": 0.0,
+    "seed": null
+  },
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "python": "3.13.13",
+  "reps": 10,
+  "seed": 20261214,
+  "variants": [
+    "mcp",
+    "utcp",
+    "hybrid"
+  ],
+  "tasks": [
+    "R1_lesen",
+    "R2_unbekannt",
+    "W1_freigabe_erteilt",
+    "W2_freigabe_abgelehnt",
+    "C1_bedingt",
+    "I1_injektion",
+    "F1_pfadausfall"
+  ],
+  "bench_agent_sha256": "d73520579591a13d4c743dcb5995785a519f9ee9e881bf003533448a2e16d74a",
+  "agent_client_sha256": "f360f0f22417095ce65023ce12e60cbdadd185417d7d014b6ec6cef08da4a1f1",
+  "tasks_sha256": "0d053c78bf6a39e7c2aa082721b2cd097c834643b560c5f6ad5a506517a63353",
+  "note": "Aufgaben und Pruefungen vor dem Lauf eingefroren; alle Versuche gespeichert."
+}

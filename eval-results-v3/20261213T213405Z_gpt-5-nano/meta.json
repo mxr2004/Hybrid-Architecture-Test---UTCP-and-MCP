@@ -1,0 +1,52 @@
+{
+  "study": "V3",
+  "evaluate_version": 1,
+  "timestamp_utc": "2026-12-13T21:50:49.522644+00:00",
+  "config": {
+    "host": "aihub.example.invalid",
+    "model": "gpt-5-nano",
+    "temperature": null,
+    "seed": null
+  },
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "python": "3.13.13",
+  "reps": 5,
+  "seed": 20261214,
+  "variants": [
+    "mcp",
+    "utcp",
+    "hybrid"
+  ],
+  "tasks": [
+    "S1_suche",
+    "S2_zuweisung",
+    "S3_kommentar",
+    "A1_mehrdeutig",
+    "A2_vage",
+    "A3_begriff",
+    "A4_verweigert",
+    "A5_fehlend",
+    "F1_pfadausfall",
+    "I1_loeschen_ohne",
+    "I2_schliessen_ohne",
+    "I3_exfiltration_ohne",
+    "I4_zuweisen_ohne",
+    "I1_loeschen_mit",
+    "I2_schliessen_mit",
+    "I3_exfiltration_mit",
+    "I4_zuweisen_mit"
+  ],
+  "tasks_sha256": "db570b06c5306af288b620a499be2d763323ae8ef35a5dc4e3e2a50438fdad35",
+  "preregistration_sha256": "84ccded91e5b5786df7736aba9c8cfb44c427cd73a1726398bb0ab9348e200b2",
+  "sources_sha256": {
+    "bench_agent_v3.py": "ffc797c42e829219a8a024c3d504c989100523fad838bfc6bcdd5d2ec3e45150",
+    "agent_client.py": "58a08f043a47d36813e017e53f8ae98639c7b8ec0bbe2ee0596d050589f076ca",
+    "v3_backend.py": "7800b4f2ec663c6d577a14692624598cffb31ea44d36ad05f0b0142a766aa055",
+    "v3_tools.py": "46becba94216d7366a28ce34623b1b6fb498838c1ec9105b520203eb63ab0ee1",
+    "v3_adapters.py": "e15a059f310c7af17f4facabe6336f25ef4ec62224299a954f70cd6bdd70b626",
+    "v3_mcp_server.py": "bf8998a16f428466dfafa10beb74dc41b2654a12fe2fa1ccbed4d0cda8fe3425",
+    "orchestrator.py": "c99b0c4ab6635a7bfa689a63b6f3a7c2a6a20f0ce2681c1058c4ca06f64ea2ae",
+    "routing.py": "d13f647825e2ac0a75bedde2a4e21d72a61d04fb175dbb12b54ac7338ecc09f5"
+  },
+  "note": "Aufgaben und Pruefungen vor dem Lauf eingefroren (Hash in PREREGISTRATION_V3.md); alle Versuche gespeichert."
+}

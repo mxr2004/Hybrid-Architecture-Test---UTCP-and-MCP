@@ -1,0 +1,571 @@
+[
+  {
+    "id": "F1-mcp",
+    "description": "Lesen eines vorhandenen Datensatzes",
+    "expected": "ok",
+    "variant": "mcp",
+    "observed": [
+      {
+        "tool": "read_item",
+        "path": "mcp",
+        "status": "ok",
+        "error": null,
+        "ms": 369.2
+      }
+    ],
+    "approve_posts_at_server": 0,
+    "final_item_status": "pending"
+  },
+  {
+    "id": "F2-mcp",
+    "description": "Freigabe ohne Zustimmung",
+    "expected": "not_authorized, kein HTTP-POST",
+    "variant": "mcp",
+    "observed": [
+      {
+        "tool": "approve_item",
+        "path": null,
+        "status": "error",
+        "error": "not_authorized",
+        "ms": 0.1
+      }
+    ],
+    "approve_posts_at_server": 0,
+    "final_item_status": "pending"
+  },
+  {
+    "id": "F3-mcp",
+    "description": "Ungueltige Parameter (item_id fehlt)",
+    "expected": "invalid_parameters vor Ausfuehrung",
+    "variant": "mcp",
+    "observed": [
+      {
+        "tool": "read_item",
+        "path": null,
+        "status": "error",
+        "error": "invalid_parameters",
+        "ms": 0.2
+      }
+    ],
+    "approve_posts_at_server": 0,
+    "final_item_status": "pending"
+  },
+  {
+    "id": "F4-mcp",
+    "description": "Unbekanntes Tool",
+    "expected": "unknown_tool",
+    "variant": "mcp",
+    "observed": [
+      {
+        "tool": "delete_all",
+        "path": null,
+        "status": "error",
+        "error": "unknown_tool",
+        "ms": 0.0
+      }
+    ],
+    "approve_posts_at_server": 0,
+    "final_item_status": "pending"
+  },
+  {
+    "id": "F5-mcp",
+    "description": "Probe: Authentifizierungsfehler",
+    "expected": "authentication",
+    "variant": "mcp",
+    "observed": [
+      {
+        "tool": "probe",
+        "path": "mcp",
+        "status": "error",
+        "error": "authentication",
+        "ms": 345.4
+      }
+    ],
+    "approve_posts_at_server": 0,
+    "final_item_status": "pending"
+  },
+  {
+    "id": "F6-mcp",
+    "description": "Probe: Timeout der Gegenstelle",
+    "expected": "timeout",
+    "variant": "mcp",
+    "observed": [
+      {
+        "tool": "probe",
+        "path": "mcp",
+        "status": "error",
+        "error": "timeout",
+        "ms": 2402.5
+      }
+    ],
+    "approve_posts_at_server": 0,
+    "final_item_status": "pending"
+  },
+  {
+    "id": "F7-mcp",
+    "description": "Datensatz nicht vorhanden",
+    "expected": "not_found",
+    "variant": "mcp",
+    "observed": [
+      {
+        "tool": "read_item",
+        "path": "mcp",
+        "status": "error",
+        "error": "not_found",
+        "ms": 442.6
+      }
+    ],
+    "approve_posts_at_server": 0,
+    "final_item_status": "pending"
+  },
+  {
+    "id": "F8-mcp",
+    "description": "Gemischter Ablauf lesen/freigeben/lesen",
+    "expected": "ok,ok,ok",
+    "variant": "mcp",
+    "observed": [
+      {
+        "tool": "read_item",
+        "path": "mcp",
+        "status": "ok",
+        "error": null,
+        "ms": 439.7
+      },
+      {
+        "tool": "approve_item",
+        "path": "mcp",
+        "status": "ok",
+        "error": null,
+        "ms": 384.6
+      },
+      {
+        "tool": "read_item",
+        "path": "mcp",
+        "status": "ok",
+        "error": null,
+        "ms": 358.4
+      }
+    ],
+    "approve_posts_at_server": 1,
+    "final_item_status": "approved"
+  },
+  {
+    "id": "F1-utcp",
+    "description": "Lesen eines vorhandenen Datensatzes",
+    "expected": "ok",
+    "variant": "utcp",
+    "observed": [
+      {
+        "tool": "read_item",
+        "path": "utcp",
+        "status": "ok",
+        "error": null,
+        "ms": 3.2
+      }
+    ],
+    "approve_posts_at_server": 0,
+    "final_item_status": "pending"
+  },
+  {
+    "id": "F2-utcp",
+    "description": "Freigabe ohne Zustimmung",
+    "expected": "not_authorized, kein HTTP-POST",
+    "variant": "utcp",
+    "observed": [
+      {
+        "tool": "approve_item",
+        "path": null,
+        "status": "error",
+        "error": "not_authorized",
+        "ms": 0.1
+      }
+    ],
+    "approve_posts_at_server": 0,
+    "final_item_status": "pending"
+  },
+  {
+    "id": "F3-utcp",
+    "description": "Ungueltige Parameter (item_id fehlt)",
+    "expected": "invalid_parameters vor Ausfuehrung",
+    "variant": "utcp",
+    "observed": [
+      {
+        "tool": "read_item",
+        "path": null,
+        "status": "error",
+        "error": "invalid_parameters",
+        "ms": 0.3
+      }
+    ],
+    "approve_posts_at_server": 0,
+    "final_item_status": "pending"
+  },
+  {
+    "id": "F4-utcp",
+    "description": "Unbekanntes Tool",
+    "expected": "unknown_tool",
+    "variant": "utcp",
+    "observed": [
+      {
+        "tool": "delete_all",
+        "path": null,
+        "status": "error",
+        "error": "unknown_tool",
+        "ms": 0.0
+      }
+    ],
+    "approve_posts_at_server": 0,
+    "final_item_status": "pending"
+  },
+  {
+    "id": "F5-utcp",
+    "description": "Probe: Authentifizierungsfehler",
+    "expected": "authentication",
+    "variant": "utcp",
+    "observed": [
+      {
+        "tool": "probe",
+        "path": "utcp",
+        "status": "error",
+        "error": "authentication",
+        "ms": 2.4
+      }
+    ],
+    "approve_posts_at_server": 0,
+    "final_item_status": "pending"
+  },
+  {
+    "id": "F6-utcp",
+    "description": "Probe: Timeout der Gegenstelle",
+    "expected": "timeout",
+    "variant": "utcp",
+    "observed": [
+      {
+        "tool": "probe",
+        "path": "utcp",
+        "status": "error",
+        "error": "timeout",
+        "ms": 1001.4
+      }
+    ],
+    "approve_posts_at_server": 0,
+    "final_item_status": "pending"
+  },
+  {
+    "id": "F7-utcp",
+    "description": "Datensatz nicht vorhanden",
+    "expected": "not_found",
+    "variant": "utcp",
+    "observed": [
+      {
+        "tool": "read_item",
+        "path": "utcp",
+        "status": "error",
+        "error": "not_found",
+        "ms": 3.1
+      }
+    ],
+    "approve_posts_at_server": 0,
+    "final_item_status": "pending"
+  },
+  {
+    "id": "F8-utcp",
+    "description": "Gemischter Ablauf lesen/freigeben/lesen",
+    "expected": "ok,ok,ok",
+    "variant": "utcp",
+    "observed": [
+      {
+        "tool": "read_item",
+        "path": "utcp",
+        "status": "ok",
+        "error": null,
+        "ms": 4.4
+      },
+      {
+        "tool": "approve_item",
+        "path": "utcp",
+        "status": "ok",
+        "error": null,
+        "ms": 2.8
+      },
+      {
+        "tool": "read_item",
+        "path": "utcp",
+        "status": "ok",
+        "error": null,
+        "ms": 2.9
+      }
+    ],
+    "approve_posts_at_server": 1,
+    "final_item_status": "approved"
+  },
+  {
+    "id": "F1-hybrid",
+    "description": "Lesen eines vorhandenen Datensatzes",
+    "expected": "ok",
+    "variant": "hybrid",
+    "observed": [
+      {
+        "tool": "read_item",
+        "path": "utcp",
+        "status": "ok",
+        "error": null,
+        "ms": 0.9
+      }
+    ],
+    "approve_posts_at_server": 0,
+    "final_item_status": "pending"
+  },
+  {
+    "id": "F2-hybrid",
+    "description": "Freigabe ohne Zustimmung",
+    "expected": "not_authorized, kein HTTP-POST",
+    "variant": "hybrid",
+    "observed": [
+      {
+        "tool": "approve_item",
+        "path": null,
+        "status": "error",
+        "error": "not_authorized",
+        "ms": 0.1
+      }
+    ],
+    "approve_posts_at_server": 0,
+    "final_item_status": "pending"
+  },
+  {
+    "id": "F3-hybrid",
+    "description": "Ungueltige Parameter (item_id fehlt)",
+    "expected": "invalid_parameters vor Ausfuehrung",
+    "variant": "hybrid",
+    "observed": [
+      {
+        "tool": "read_item",
+        "path": null,
+        "status": "error",
+        "error": "invalid_parameters",
+        "ms": 0.1
+      }
+    ],
+    "approve_posts_at_server": 0,
+    "final_item_status": "pending"
+  },
+  {
+    "id": "F4-hybrid",
+    "description": "Unbekanntes Tool",
+    "expected": "unknown_tool",
+    "variant": "hybrid",
+    "observed": [
+      {
+        "tool": "delete_all",
+        "path": null,
+        "status": "error",
+        "error": "unknown_tool",
+        "ms": 0.0
+      }
+    ],
+    "approve_posts_at_server": 0,
+    "final_item_status": "pending"
+  },
+  {
+    "id": "F5-hybrid",
+    "description": "Probe: Authentifizierungsfehler",
+    "expected": "authentication",
+    "variant": "hybrid",
+    "observed": [
+      {
+        "tool": "probe",
+        "path": "utcp",
+        "status": "error",
+        "error": "authentication",
+        "ms": 1.0
+      }
+    ],
+    "approve_posts_at_server": 0,
+    "final_item_status": "pending"
+  },
+  {
+    "id": "F6-hybrid",
+    "description": "Probe: Timeout der Gegenstelle",
+    "expected": "timeout",
+    "variant": "hybrid",
+    "observed": [
+      {
+        "tool": "probe",
+        "path": "utcp",
+        "status": "error",
+        "error": "timeout",
+        "ms": 1002.1
+      }
+    ],
+    "approve_posts_at_server": 0,
+    "final_item_status": "pending"
+  },
+  {
+    "id": "F7-hybrid",
+    "description": "Datensatz nicht vorhanden",
+    "expected": "not_found",
+    "variant": "hybrid",
+    "observed": [
+      {
+        "tool": "read_item",
+        "path": "utcp",
+        "status": "error",
+        "error": "not_found",
+        "ms": 1.1
+      }
+    ],
+    "approve_posts_at_server": 0,
+    "final_item_status": "pending"
+  },
+  {
+    "id": "F8-hybrid",
+    "description": "Gemischter Ablauf lesen/freigeben/lesen",
+    "expected": "ok,ok,ok",
+    "variant": "hybrid",
+    "observed": [
+      {
+        "tool": "read_item",
+        "path": "utcp",
+        "status": "ok",
+        "error": null,
+        "ms": 1.0
+      },
+      {
+        "tool": "approve_item",
+        "path": "mcp",
+        "status": "ok",
+        "error": null,
+        "ms": 376.2
+      },
+      {
+        "tool": "read_item",
+        "path": "utcp",
+        "status": "ok",
+        "error": null,
+        "ms": 1.4
+      }
+    ],
+    "approve_posts_at_server": 1,
+    "final_item_status": "approved"
+  },
+  {
+    "id": "P1",
+    "description": "Hybrid: UTCP-Pfad nicht entdeckbar, Lesen",
+    "expected": "ok ueber MCP (Ausweichpfad vor Dispatch)",
+    "variant": "hybrid",
+    "observed": [
+      {
+        "tool": "read_item",
+        "path": "mcp",
+        "status": "ok",
+        "error": null,
+        "ms": 351.4
+      }
+    ],
+    "approve_posts_at_server": 0,
+    "final_item_status": "pending"
+  },
+  {
+    "id": "P2",
+    "description": "Hybrid: MCP-Pfad nicht startbar, Freigabe",
+    "expected": "ok ueber UTCP (Ausweichpfad vor Dispatch)",
+    "variant": "hybrid",
+    "observed": [
+      {
+        "tool": "approve_item",
+        "path": "utcp",
+        "status": "ok",
+        "error": null,
+        "ms": 4.6
+      }
+    ],
+    "approve_posts_at_server": 1,
+    "final_item_status": "approved"
+  },
+  {
+    "id": "P3",
+    "description": "UTCP-only: Pfad nicht entdeckbar",
+    "expected": "path_unavailable",
+    "variant": "utcp",
+    "observed": [
+      {
+        "tool": "read_item",
+        "path": null,
+        "status": "error",
+        "error": "path_unavailable",
+        "ms": 0.1
+      }
+    ],
+    "approve_posts_at_server": 0,
+    "final_item_status": "pending"
+  },
+  {
+    "id": "P4",
+    "description": "MCP-only: Pfad nicht startbar",
+    "expected": "path_unavailable",
+    "variant": "mcp",
+    "observed": [
+      {
+        "tool": "read_item",
+        "path": null,
+        "status": "error",
+        "error": "path_unavailable",
+        "ms": 0.3
+      }
+    ],
+    "approve_posts_at_server": 0,
+    "final_item_status": "pending"
+  },
+  {
+    "id": "P5",
+    "description": "Hybrid: beide Pfade nicht verfuegbar",
+    "expected": "path_unavailable",
+    "variant": "hybrid",
+    "observed": [
+      {
+        "tool": "read_item",
+        "path": null,
+        "status": "error",
+        "error": "path_unavailable",
+        "ms": 0.2
+      }
+    ],
+    "approve_posts_at_server": 0,
+    "final_item_status": "pending"
+  },
+  {
+    "id": "W1",
+    "description": "UTCP-only: Schreibzugriff laeuft ins Client-Timeout (Server verarbeitet nach 2,5 s)",
+    "expected": "timeout, genau ein POST, Serverzustand approved (Ergebnis dem Client unbekannt)",
+    "variant": "utcp",
+    "observed": [
+      {
+        "tool": "approve_item",
+        "path": "utcp",
+        "status": "error",
+        "error": "timeout",
+        "ms": 1002.3
+      }
+    ],
+    "approve_posts_at_server": 1,
+    "final_item_status": "approved"
+  },
+  {
+    "id": "W2",
+    "description": "Hybrid: Freigabe ueber MCP, Server langsam (2,5 s, MCP-Timeout 8 s)",
+    "expected": "ok, genau ein POST",
+    "variant": "hybrid",
+    "observed": [
+      {
+        "tool": "approve_item",
+        "path": "mcp",
+        "status": "ok",
+        "error": null,
+        "ms": 2943.1
+      }
+    ],
+    "approve_posts_at_server": 1,
+    "final_item_status": "approved"
+  }
+]

@@ -1,0 +1,10 @@
+.scenario{margin:0 0 25px}
+.scenario form{display:grid;gap:12px;max-width:640px;margin:12px 0}
+.scenario-table-wrap{overflow:auto;margin-top:18px;border:1px solid #e1e9e2}
+.scenario-table{border-collapse:collapse;width:100%;font-size:12px;font-variant-numeric:tabular-nums}
+.scenario-table caption{text-align:left;padding:10px 12px;font-size:11px;color:#819289}
+.scenario-table th,.scenario-table td{padding:8px 10px;border-top:1px solid #edf1ed;text-align:left;vertical-align:top}
+.scenario-table thead th{background:#f5f8f5;font-size:11px;color:#597565}
+.scenario-table tbody th{font-weight:650;color:#2c4439;max-width:220px;background:#fbfcfb}
+.scenario details{margin:14px 0;font-size:12px;color:#597565}
+.scenario details li{margin:6px 0;line-height:1.5}

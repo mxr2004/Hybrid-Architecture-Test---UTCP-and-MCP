@@ -1,0 +1,24 @@
+# SHA-256 der gemessenen Quelldateien (Stand 6.12.2026; letzte Aenderung der Adapter/Orchestratoren 22:07 lokal, Messung 22:09 lokal)
+# Basis-Commit 277c537 plus nicht eingecheckte Aenderungen (siehe meta.json). Pruefen: shasum -a 256 -c source_hashes.txt
+022ea1cb666f1fbec85bceb522efbcc261f2fcd988902f734ffb2ecbcd384d55  api.py
+d13f647825e2ac0a75bedde2a4e21d72a61d04fb175dbb12b54ac7338ecc09f5  routing.py
+c99b0c4ab6635a7bfa689a63b6f3a7c2a6a20f0ce2681c1058c4ca06f64ea2ae  orchestrator.py
+189a8cb33dbf09c2dfc995618b320a3fb6d77e8c8c958b15bd0f2730e85d8714  live_orchestrator.py
+50ac2a4f6189f791e42821b03a070f9835ceda2463af0a8872c7f009d70b1545  mcp_adapter.py
+edb9eec05ac098da49829c8b2446d61c7878d66fbb5917254aac4cf9568ebfac  utcp_adapter.py
+0804f252b1939feac487e3918ef071e68f7490f2b67e782ea0aed020def66f63  mcp_server.py
+e9df54cdba9b17f6ae739e43385c7d61ef2ac03f0abb5c6b3e1669716a20388b  bench_local.py
+8af4adc04306d2e82d974911f5099f0f4e64bcd8574b17ff8fa2b9077414e221  eval_report.py
+030584f169ffcfe26325fb1e8f2d4046700035839b0482927badc7b574dda5e4  requirements-eval.txt
+523a4d1c395be95e38c903f9cff593e81cf58bb6b120e206e261db95df5568d7  requirements.txt
+5c8768fe035f7352ba8055a0df2e8a3881d734b4285fbb7b67dd67e0de062cf8  eval-results/cold.csv
+6ccd3223a6149dd0252caff17aafe98ad7ca2e1b15dfdb647e605aec81972fe1  eval-results/scale.csv
+e25db7c84af3ad52108a40dd17d083caea0c854211786c28d96af12f59949744  eval-results/warm.csv
+dab33b3962a9e5b4573431432a47050f3e834bf2b337bf591f9b66900e026e86  eval-results/matrix.json
+61b83c3d3eb763e4576532782eb5a7582b2b3d517dac48f8795d5e07f8bbdeeb  eval-results/meta.json
+de52414eaee4f9ed86e42a2d2beb91d6391f1b2bc6a44aa7bcbeaa201b6e764a  eval-results/summary.json
+# --- Hinweis zur Zuordnung (ehrlich, nicht rekonstruiert) ---
+# meta.json enthaelt den Basis-Commit 277c537 und die Liste nicht eingecheckter Dateien, aber KEINE Hashes zum Messzeitpunkt.
+# Die Hashes oben wurden nach der Messung berechnet. Dass sie dem Messstand entsprechen, folgt nur aus den Dateisystemzeiten
+# (Adapter/Orchestratoren zuletzt 22:07, Messung 22:09 lokal); eval_report.py wurde danach geaendert (nur Auswertung, Block-Mediane).
+# measured-source-snapshot.tar.gz enthaelt den Quellstand (Python, Tests, Anforderungen) zum Zeitpunkt der Archivierung.
